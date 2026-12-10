@@ -1,0 +1,36 @@
+# ciconstruct.com — how this site is built and edited
+
+Public website of Cameron Industrial Construction (formerly StratX Industrial Construction), Raleigh NC.
+Static HTML on GitHub Pages at the apex `ciconstruct.com` (DNS on Cloudflare, HTTPS enforced). No framework,
+no third-party scripts, no trackers.
+
+## Where things live
+- `content/*.yml` and `content/projects/*.yml`: every word on the site, the project list, the people, the stats.
+  **Edit these, not the HTML.** The HTML files at the root are generated.
+- `tools/build.py`: renders the pages from `content/`. Run `python3 tools/build.py` (needs `pyyaml`). Layout and
+  page structure live here; colours and type in `assets/site.css`; the menu, current-page marker and the contact
+  form in `assets/site.js`.
+- `.pages.yml`: the form definitions for the Pages CMS editor (https://pagescms.org): sign in with GitHub, choose
+  this repository, edit, save. Each save is a commit on `main`.
+- `.github/workflows/pages.yml`: on every push to `main`, rebuilds from `content/`, writes `assets/config.js`
+  from the repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` (public values), and deploys. Edits appear
+  on the live site within about two minutes.
+- `assets/img/uploads/`: photos added through the editor. Project photos: landscape, at least 1280 px wide.
+
+## Brand
+Palette from the logo package: sage `#88A180`, slate `#546D83` on light / `#6F88A0` on dark, ink `#101820`,
+black `#050505`, white. Type: Montserrat (self-hosted in `assets/fonts`). Logo files in `assets/img`.
+Tone: short, concrete, uppercase headlines; no exclamation marks; client names are never published.
+
+## Rules
+- Do not publish the project platform's address, the AP/AR mailboxes, or staff e-mail addresses on the site
+  (Drew, 2026-12-10). The contact form is the only way in; it posts to the platform's `submit_contact` function.
+- Keep the Content-Security-Policy meta as is: no inline styles or scripts, no external script or style hosts.
+- Every change goes through a commit on `main`; the deploy is automatic. Check the Actions tab if the site does
+  not update, and re-run the workflow once before investigating (GitHub's artifact store occasionally hiccups).
+- The contact form backend lives in the `stratx-platform` repository (migration 0049, `engine/contact.py`,
+  Admin → Website inquiries); changes to what happens after submit belong there.
+
+## For Claude
+Read `content/site.yml` first for names, addresses and shared blocks. After editing content, run the build, open
+the changed page in a browser (Playwright) at desktop and phone widths, and check nothing overflows or overlaps.
