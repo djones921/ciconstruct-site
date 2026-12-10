@@ -1,0 +1,92 @@
+company: Cameron Industrial Construction
+legal_name: Cameron Industrial Construction, Inc.
+former_name: StratX Industrial Construction
+tagline: Life sciences and industrial general contracting · Raleigh, NC
+address:
+  street: 2805 Sweetwill Lane
+  city: Raleigh
+  state: North Carolina
+  state_code: NC
+  zip: '27606'
+service_area: Serving the Research Triangle and the US Southeast
+phone: ''
+contact_recipients: ''
+emails:
+  privacy: drew@ciconstruct.com
+  security: drew@ciconstruct.com
+  fallback: brendan@ciconstruct.com,drew@ciconstruct.com
+nav:
+- label: Capabilities
+  href: capabilities.html
+- label: Projects
+  href: projects.html
+- label: Safety
+  href: safety.html
+- label: About
+  href: about.html
+- label: Careers
+  href: careers.html
+contact_button: Contact us
+sectors:
+- Pharma and biologics
+- API manufacturing
+- Biotech
+- Cell and gene therapy
+- Medical devices
+- Research and QC laboratories
+stats:
+- value: '2019'
+  label: Working on the same pharmaceutical campus since
+- value: '17'
+  label: Projects delivered or under way in 2026
+- value: 100%
+  label: Of our work inside operating facilities
+- value: '11'
+  label: Permit types under our permit-to-work system
+steps:
+- num: '01'
+  title: Preconstruction
+  body: Budgeting, constructability and long-lead procurement alongside your design team, before design is locked.
+- num: '02'
+  title: Planning
+  body: Phasing, clean-build plans, shutdown windows and live-facility logistics mapped before mobilization.
+- num: '03'
+  title: Construction
+  body: Self-performed and trade work under one schedule, with daily cleanliness, permit and safety audits.
+- num: '04'
+  title: Commissioning and turnover
+  body: Systems tested and documented, turnover packages your validation team can use, and a clean handover.
+capabilities:
+- icon: gmp
+  title: GMP manufacturing
+  body: Process suites, fill-finish and utility upgrades built to cGMP with clean-build protocols, in and around
+    operating production.
+- icon: mep
+  title: Process utilities and mechanical
+  body: 'WFI, clean steam, purified water, process piping, compressed air and chilled water: coordinated with your
+    equipment vendors and your utilities group.'
+- icon: clean
+  title: Cleanrooms and controlled spaces
+  body: Classified spaces, pressure cascades, HEPA ceilings and modular wall systems that hold their classification
+    after turnover.
+- icon: lab
+  title: Laboratories and QC spaces
+  body: QC and R&D labs, autoclaves and sterilizers, casework, lab gases and RO/DI water, with the paging, data
+    and power that go with them.
+- icon: cx
+  title: Commissioning and turnover
+  body: IOQ-ready turnover packages, FAT/SAT coordination and close work with your CQV team so qualification starts
+    on day one.
+- icon: shield
+  title: Live-facility construction
+  body: Shutdown planning, permit-to-work control, interstitial and penetration work and daily audits on campuses
+    that never stop running.
+form:
+  kinds:
+  - Project inquiry
+  - Subcontractor or vendor
+  - Careers
+  - Other
+  button: Send message
+  note: We use what you send only to reply to you. See the privacy notice.
+  thanks: Thank you. We have your message and will reply from a ciconstruct.com address.

@@ -1,0 +1,40 @@
+title: About | Cameron Industrial Construction
+description: A Raleigh, North Carolina general contractor for pharmaceutical, biotech and industrial owners, formerly
+  StratX Industrial Construction.
+hero:
+  eyebrow: About
+  headline: A life sciences builder from Raleigh, North Carolina
+  lead: Cameron Industrial Construction is a general contractor and construction manager for pharmaceutical, biotech
+    and industrial owners. We have worked continuously on the same API manufacturing campus in Clayton, North Carolina
+    since 2019, and in 2026 the company took its founder's name, having operated as StratX Industrial Construction.
+belief:
+  eyebrow: What we believe
+  title: Small enough to send the A-team. Experienced enough to run the job.
+  paragraphs:
+  - Our clients get the people who priced the work on the site every day. We plan around production, we document
+    as we go, and we treat the owner's operations, quality and EHS teams as part of the project team.
+  - 'Behind the field team sits a project-controls system of our own: live reconciliation of every subcontractor
+    invoice, pay application and payment, subcontractor insurance tracked to the day, and an online permit-to-work
+    system. Owners and subcontractors see the same numbers we do.'
+leadership:
+  eyebrow: Leadership
+  title: Who you will work with
+  people:
+  - name: Brendan Cameron
+    role: President and Construction Manager
+    bio: Leads preconstruction, field operations and client relationships. Brendan has run process, utility and
+      laboratory projects on operating pharmaceutical sites throughout the company's history.
+    photo: ''
+  - name: Drew Jones
+    role: Project Controls Manager
+    bio: Owns cost, schedule, billing and the project-intelligence platform behind every pay application, subcontractor
+      payment and permit.
+    photo: ''
+where:
+  eyebrow: Where we work
+  title: The Research Triangle and the Southeast
+  lead: Based in Raleigh, we serve the pharmaceutical and biotech corridor from Clayton and Holly Springs to Durham
+    and Greenville, and travel for the right project.
+cta:
+  title: Let's talk about your next project.
+  button: Contact us

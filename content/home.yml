@@ -1,0 +1,35 @@
+title: Cameron Industrial Construction | Life sciences and industrial general contractor, Raleigh NC
+description: General contractor for GMP manufacturing, laboratories, cleanrooms and process utilities on operating
+  pharmaceutical campuses in North Carolina.
+hero:
+  eyebrow: Life sciences and industrial construction
+  headline: We build the spaces where science happens.
+  lead: GMP manufacturing, laboratories, cleanrooms and process utilities, delivered inside operating facilities
+    and ready for qualification from day one.
+  link_text: Explore our work
+  link_href: projects.html
+sectors_label: Who we build for
+capabilities:
+  eyebrow: Capabilities
+  title: Built for controlled environments.
+  lead: Our teams speak the language of URS documents, airflow and pressure cascades, shutdown windows and change
+    control, so your facility performs the way your science and your production schedule need it to.
+  link_text: All capabilities
+projects:
+  eyebrow: Featured projects
+  title: Recent work
+  link_text: View all projects
+  count: 3
+process:
+  eyebrow: How we work
+  title: From first sketch to qualified space.
+safety:
+  eyebrow: Safety and quality
+  title: Clean, safe and documented.
+  lead: Clean-build protocols, a permit-to-work system for every high-risk task, live-facility work on operating
+    campuses and turnover packages your validation team can actually use.
+  link_text: Our safety program
+contact:
+  eyebrow: Contact
+  title: Planning a lab, utility or GMP project?
+  lead: Bring us in early. We will pressure-test budget, schedule and long-lead equipment before design is locked.

@@ -1,0 +1,396 @@
+# Pages CMS (https://pagescms.org): sign in with GitHub, pick this repository, and edit the content below in forms.
+# Every save is a commit on main; the Site workflow rebuilds and deploys within a minute or two.
+media:
+  input: assets/img/uploads
+  output: /assets/img/uploads
+content:
+  - name: projects
+    label: Projects
+    description: One entry per project. "Order" sets the sequence; "Show on home page" picks the three featured cards.
+    type: collection
+    path: content/projects
+    view:
+      fields: [title, tag, order, featured]
+      sort: [order]
+    fields:
+      - { name: title, label: Project title, type: string, required: true }
+      - { name: order, label: Order, type: number, default: 99 }
+      - { name: featured, label: Show on home page, type: boolean, default: false }
+      - { name: tag, label: Category (small label above the title), type: string }
+      - { name: summary, label: Summary, type: text }
+      - { name: meta, label: Location · year · setting, type: string }
+      - { name: image, label: Photo (landscape, at least 1280 px wide), type: image }
+      - name: art
+        label: Placeholder drawing when there is no photo
+        type: select
+        options: { values: [pipes, vessel, room, grid] }
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.yml
+    fields:
+      - { name: title, label: Browser title, type: string }
+      - { name: description, label: Search description, type: text }
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - { name: eyebrow, label: Small line above the headline, type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: lead, label: Lead paragraph, type: text }
+          - { name: link_text, label: Link text, type: string }
+          - { name: link_href, label: Link target (page file name), type: string }
+      - { name: sectors_label, label: Sector strip label, type: string }
+      - name: capabilities
+        label: Capabilities section
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: lead, label: Lead, type: text }
+          - { name: link_text, label: Link text, type: string }
+      - name: projects
+        label: Projects section
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: link_text, label: Link text, type: string }
+          - { name: count, label: How many featured projects, type: number }
+      - name: process
+        label: Process section
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+      - name: safety
+        label: Safety section
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: lead, label: Lead, type: text }
+          - { name: link_text, label: Link text, type: string }
+      - name: contact
+        label: Contact section
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: lead, label: Lead, type: text }
+  - name: site
+    label: Company, footer and shared blocks
+    type: file
+    path: content/site.yml
+    fields:
+      - { name: company, label: Company name, type: string }
+      - { name: legal_name, label: Legal name (footer), type: string }
+      - { name: former_name, label: Former name, type: string }
+      - { name: tagline, label: Footer tagline, type: string }
+      - name: address
+        label: Address
+        type: object
+        fields:
+          - { name: street, label: Street, type: string }
+          - { name: city, label: City, type: string }
+          - { name: state, label: State, type: string }
+          - { name: state_code, label: State code, type: string }
+          - { name: zip, label: ZIP, type: string }
+      - { name: service_area, label: Service area line, type: string }
+      - { name: phone, label: Phone (leave empty to hide), type: string }
+      - name: emails
+        label: E-mail addresses used by the site
+        type: object
+        fields:
+          - { name: privacy, label: Privacy contact, type: string }
+          - { name: security, label: Security contact (security.txt), type: string }
+          - { name: fallback, label: Form fallback recipients (comma-separated), type: string }
+      - name: nav
+        label: Navigation
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: href, label: Page file name, type: string }
+      - { name: contact_button, label: Contact button text, type: string }
+      - { name: sectors, label: Sectors (home page strip), type: string, list: true }
+      - name: stats
+        label: Numbers (home page)
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Figure, type: string }
+          - { name: label, label: Caption, type: string }
+      - name: steps
+        label: Process steps
+        type: object
+        list: true
+        fields:
+          - { name: num, label: Number, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: text }
+      - name: capabilities
+        label: Capability cards
+        type: object
+        list: true
+        fields:
+          - name: icon
+            label: Icon
+            type: select
+            options: { values: [gmp, mep, clean, lab, cx, shield] }
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: text }
+      - name: form
+        label: Contact form
+        type: object
+        fields:
+          - { name: kinds, label: "Regarding" choices, type: string, list: true }
+          - { name: button, label: Button text, type: string }
+          - { name: note, label: Note under the form, type: text }
+          - { name: thanks, label: Thank-you message, type: text }
+  - name: about
+    label: About page
+    type: file
+    path: content/about.yml
+    fields:
+      - { name: title, label: Browser title, type: string }
+      - { name: description, label: Search description, type: text }
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: lead, label: Lead, type: text }
+      - name: belief
+        label: What we believe
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: paragraphs, label: Paragraphs, type: text, list: true }
+      - name: leadership
+        label: Leadership
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - name: people
+            label: People
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: role, label: Role, type: string }
+              - { name: bio, label: Bio, type: text }
+              - { name: photo, label: Photo (square), type: image }
+      - name: where
+        label: Where we work
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: lead, label: Lead, type: text }
+      - name: cta
+        label: Bottom banner
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: button, label: Button text, type: string }
+  - name: careers
+    label: Careers page
+    type: file
+    path: content/careers.yml
+    fields:
+      - { name: title, label: Browser title, type: string }
+      - { name: description, label: Search description, type: text }
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: lead, label: Lead, type: text }
+      - name: openings
+        label: Open roles
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: text }
+          - name: roles
+            label: Posted roles (leave empty for none)
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Role title, type: string }
+              - { name: location, label: Location, type: string }
+              - { name: summary, label: Summary, type: text }
+      - name: looking_for
+        label: What we look for
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: items, label: Items, type: string, list: true }
+      - name: apply
+        label: Apply block
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: text }
+  - name: capabilities_page
+    label: Capabilities page
+    type: file
+    path: content/capabilities.yml
+    fields:
+      - { name: title, label: Browser title, type: string }
+      - { name: description, label: Search description, type: text }
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: lead, label: Lead, type: text }
+      - name: utilities
+        label: Utilities section
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: lead, label: Lead, type: text }
+          - { name: items, label: Systems, type: string, list: true }
+      - name: delivery
+        label: Delivery methods
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - name: items
+            label: Methods
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: body, label: Text, type: text }
+      - name: process
+        label: Process heading
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+      - name: cta
+        label: Bottom banner
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: button, label: Button text, type: string }
+  - name: projects_page
+    label: Projects page
+    type: file
+    path: content/projects.yml
+    fields:
+      - { name: title, label: Browser title, type: string }
+      - { name: description, label: Search description, type: text }
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: lead, label: Lead, type: text }
+      - name: numbers
+        label: By the numbers
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: items, label: Lines, type: string, list: true }
+      - name: cta
+        label: Bottom banner
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: button, label: Button text, type: string }
+  - name: safety
+    label: Safety page
+    type: file
+    path: content/safety.yml
+    fields:
+      - { name: title, label: Browser title, type: string }
+      - { name: description, label: Search description, type: text }
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: lead, label: Lead, type: text }
+      - name: program
+        label: Program cards
+        type: object
+        list: true
+        fields:
+          - name: icon
+            label: Icon
+            type: select
+            options: { values: [gmp, mep, clean, lab, cx, shield] }
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: text }
+      - name: quality
+        label: Quality section
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: lead, label: Lead, type: text }
+          - { name: items, label: Checklist, type: string, list: true }
+      - name: cta
+        label: Bottom banner
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: button, label: Button text, type: string }
+  - name: contact
+    label: Contact page
+    type: file
+    path: content/contact.yml
+    fields:
+      - { name: title, label: Browser title, type: string }
+      - { name: description, label: Search description, type: text }
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: lead, label: Lead, type: text }
+      - { name: office_title, label: Office heading, type: string }
+      - name: aside
+        label: Text beside the form
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: text }
+  - name: privacy
+    label: Privacy notice
+    type: file
+    path: content/privacy.yml
+    fields:
+      - { name: title, label: Browser title, type: string }
+      - { name: description, label: Search description, type: text }
+      - name: hero
+        label: Top of page
+        type: object
+        fields:
+          - { name: eyebrow, label: Eyebrow, type: string }
+          - { name: headline, label: Headline, type: string }
+          - { name: lead, label: Lead, type: text }
+      - name: sections
+        label: Sections
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: body, label: Text, type: text }

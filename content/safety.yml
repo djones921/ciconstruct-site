@@ -1,0 +1,44 @@
+title: Safety and quality | Cameron Industrial Construction
+description: Permit-to-work system, daily audits, clean-build protocols and turnover documentation for construction
+  inside operating facilities.
+hero:
+  eyebrow: Safety
+  headline: Clean, safe and documented.
+  lead: 'Everything we build sits inside someone else''s operating facility. Our safety program is built for that:
+    controlled, permitted and written down.'
+program:
+- icon: shield
+  title: Permit-to-work system
+  body: 'Hot work, lockout/tagout, confined space, electrical, underground, crane and rigging, elevated work, line
+    break, fire-alarm impairment, cleanroom penetration and safe systems of work: eleven permit types, requested
+    online and issued as signed PDFs filed to the project record.'
+- icon: cx
+  title: Daily audits
+  body: Cleanliness, housekeeping and safety audits every working day, with findings closed out before the next
+    shift.
+- icon: clean
+  title: Clean-build protocols
+  body: Containment, gowning, material wipe-down and controlled access for work in and next to classified space.
+- icon: mep
+  title: Shutdown and tie-in planning
+  body: Every utility tie-in planned with your operations and EHS teams, with isolation verified before work starts.
+- icon: gmp
+  title: Subcontractor prequalification
+  body: Insurance, safety records and certifications checked before mobilization and tracked through the project.
+- icon: lab
+  title: Training and orientation
+  body: Site-specific orientation for every worker, campus badge compliance and the owner's contractor safety program
+    followed to the letter.
+quality:
+  eyebrow: Quality
+  title: Turnover your validation team can use
+  lead: 'Documentation is part of the build, not an afterthought: weld maps and material certs, pressure test records,
+    as-builts and commissioning packages, assembled as the work progresses and handed over ready for IOQ.'
+  items:
+  - Inspection and test plans agreed before the first weld
+  - Material traceability on process piping
+  - FAT and SAT coordination with equipment vendors
+  - Punch and closeout tracked to zero
+cta:
+  title: Need our safety manual or EMR letter?
+  button: Request documents

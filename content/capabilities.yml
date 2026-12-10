@@ -1,0 +1,44 @@
+title: Capabilities | Cameron Industrial Construction
+description: GMP manufacturing, process utilities, cleanrooms, laboratories, commissioning and live-facility construction
+  for life sciences owners.
+hero:
+  eyebrow: Capabilities
+  headline: What we build
+  lead: General contracting and construction management for life sciences and industrial owners, with the trades,
+    controls and documentation that regulated work demands.
+utilities:
+  eyebrow: Process utilities
+  title: Systems we install and modify
+  lead: Utility work is where most live-facility projects are won or lost. We plan every tie-in around your production
+    calendar and commission each system with your engineers.
+  items:
+  - WFI
+  - Clean steam
+  - Purified water
+  - Process piping
+  - Nitrogen
+  - Compressed air
+  - Chilled water
+  - Wastewater and reuse
+  - Clean-in-place
+  - Electrical and controls
+  - Instrumentation
+  - Insulation
+delivery:
+  eyebrow: Delivery
+  title: Delivery methods that fit the work
+  items:
+  - title: General contracting
+    body: Lump-sum or GMP contracts with our own project controls, monthly pay applications and full subcontractor
+      documentation.
+  - title: Construction management
+    body: Preconstruction, procurement and field management on an open-book basis when the scope is still moving.
+  - title: Design-assist and small projects
+    body: Fast-turn projects and change work on existing campuses, from a single valve relocation to a multi-trade
+      suite renovation.
+process:
+  eyebrow: How we work
+  title: From first sketch to qualified space.
+cta:
+  title: Have a scope to discuss?
+  button: Contact us
