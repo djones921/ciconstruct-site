@@ -1,0 +1,37 @@
+name: Site (GitHub Pages)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: ${{ steps.deployment.outputs.page_url }} }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild pages from tools/build.py (keeps the committed HTML honest)
+        run: python3 tools/build.py && git diff --exit-code --stat -- '*.html' sitemap.xml || echo "::warning::committed HTML differs from the generator output; the deployed copy is the regenerated one"
+      - name: Contact form configuration (public values from repository variables)
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          cfg = {k: v for k, v in (("supabaseUrl", os.environ.get("SUPABASE_URL", "")), ("supabaseAnonKey", os.environ.get("SUPABASE_ANON_KEY", ""))) if v}
+          open("assets/config.js", "w").write("window.CIC_CONFIG = " + json.dumps(cfg) + ";\n")
+          print("config keys:", sorted(cfg))
+          PY
+      - name: Stage the site
+        run: |
+          mkdir -p _site && rsync -a --exclude '.git' --exclude '.github' --exclude 'tools' --exclude '_site' --exclude 'node_modules' ./ _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deployment
+        uses: actions/deploy-pages@v4
