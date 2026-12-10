@@ -1,4 +1,4 @@
-# ciconstruct.com — how this site is built and edited
+# ciconstruct.com — how this site is built and edited (through Claude)
 
 Public website of Cameron Industrial Construction (formerly StratX Industrial Construction), Raleigh NC.
 Static HTML on GitHub Pages at the apex `ciconstruct.com` (DNS on Cloudflare, HTTPS enforced). No framework,
@@ -10,12 +10,10 @@ no third-party scripts, no trackers.
 - `tools/build.py`: renders the pages from `content/`. Run `python3 tools/build.py` (needs `pyyaml`). Layout and
   page structure live here; colours and type in `assets/site.css`; the menu, current-page marker and the contact
   form in `assets/site.js`.
-- `.pages.yml`: the form definitions for the Pages CMS editor (https://pagescms.org): sign in with GitHub, choose
-  this repository, edit, save. Each save is a commit on `main`.
 - `.github/workflows/pages.yml`: on every push to `main`, rebuilds from `content/`, writes `assets/config.js`
   from the repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` (public values), and deploys. Edits appear
   on the live site within about two minutes.
-- `assets/img/uploads/`: photos added through the editor. Project photos: landscape, at least 1280 px wide.
+- `assets/img/uploads/`: photos. Project photos: landscape, at least 1280 px wide; people: square.
 
 ## Brand
 Palette from the logo package: sage `#88A180`, slate `#546D83` on light / `#6F88A0` on dark, ink `#101820`,
@@ -30,6 +28,11 @@ Tone: short, concrete, uppercase headlines; no exclamation marks; client names a
   not update, and re-run the workflow once before investigating (GitHub's artifact store occasionally hiccups).
 - The contact form backend lives in the `stratx-platform` repository (migration 0049, `engine/contact.py`,
   Admin → Website inquiries); changes to what happens after submit belong there.
+
+## Editing
+Changes are made through Claude: Claude Code on this repository (any collaborator with a Claude account), or the
+Website assistant on the project platform's Admin page once built. There is no form editor by decision (Drew,
+2026-12-10).
 
 ## For Claude
 Read `content/site.yml` first for names, addresses and shared blocks. After editing content, run the build, open

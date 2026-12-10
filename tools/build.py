@@ -1,7 +1,6 @@
 """Builds the static pages of ciconstruct.com from the content files in content/ and the layout below.
     python3 tools/build.py
-Edit words, projects, people and photos in content/*.yml (or through the Pages CMS editor at pagescms.org, which
-writes the same files). Layout, colours and page structure live here and in assets/site.css. Output goes to the
+Edit words, projects, people and photos in content/*.yml (through Claude; see CLAUDE.md). Layout, colours and page structure live here and in assets/site.css. Output goes to the
 repository root (index.html, capabilities.html, ...); GitHub Pages serves the files as they are."""
 from pathlib import Path
 import datetime

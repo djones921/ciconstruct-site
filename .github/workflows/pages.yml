@@ -33,7 +33,7 @@ jobs:
           PY
       - name: Stage the site
         run: |
-          mkdir -p _site && rsync -a --exclude '.git' --exclude '.github' --exclude 'tools' --exclude 'content' --exclude '.pages.yml' --exclude '_site' --exclude 'node_modules' ./ _site/
+          mkdir -p _site && rsync -a --exclude '.git' --exclude '.github' --exclude 'tools' --exclude 'content' --exclude '_site' --exclude 'node_modules' ./ _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
