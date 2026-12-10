@@ -144,7 +144,7 @@ content:
         label: Contact form
         type: object
         fields:
-          - { name: kinds, label: "Regarding" choices, type: string, list: true }
+          - { name: kinds, label: Choices in the Regarding box, type: string, list: true }
           - { name: button, label: Button text, type: string }
           - { name: note, label: Note under the form, type: text }
           - { name: thanks, label: Thank-you message, type: text }

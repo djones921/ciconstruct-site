@@ -25,10 +25,20 @@ leadership:
     bio: Leads preconstruction, field operations and client relationships. Brendan has run process, utility and
       laboratory projects on operating pharmaceutical sites throughout the company's history.
     photo: ''
+  - name: Alexandra Cameron
+    role: Project Manager
+    bio: 'Runs projects day to day: scope, schedule, subcontractors, RFIs and change control, and the owner-side
+      coordination that keeps work moving inside a live facility.'
+    photo: ''
   - name: Drew Jones
     role: Project Controls Manager
     bio: Owns cost, schedule, billing and the project-intelligence platform behind every pay application, subcontractor
       payment and permit.
+    photo: ''
+  - name: Keith Sanders
+    role: Business Development
+    bio: 'First point of contact for new clients and new scopes: early budgets, proposals and the relationships
+      that bring us onto a campus before design is locked.'
     photo: ''
 where:
   eyebrow: Where we work
