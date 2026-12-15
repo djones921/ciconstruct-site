@@ -37,3 +37,9 @@ Website assistant on the project platform's Admin page once built. There is no f
 ## For Claude
 Read `content/site.yml` first for names, addresses and shared blocks. After editing content, run the build, open
 the changed page in a browser (Playwright) at desktop and phone widths, and check nothing overflows or overlaps.
+
+## Taking the site down and putting it back
+
+`status` in `content/site.yml`: `live` builds the full site; `offline` makes every page the neutral holding page in
+`tools/build.py` (logo, one sentence from `offline_message`, no links or e-mail, `noindex`, robots Disallow). Change the
+value, run the build, commit; the Pages workflow deploys it. Taken offline 2026-12-15 at Drew's request.

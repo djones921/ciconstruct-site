@@ -1,4 +1,7 @@
 company: Cameron Industrial Construction
+# status: live shows the site; offline replaces every page with a neutral holding page (no links, no e-mail, noindex).
+status: offline
+offline_message: Our website is being prepared and will be back shortly.
 legal_name: Cameron Industrial Construction, Inc.
 former_name: StratX Industrial Construction
 tagline: Life sciences and industrial general contracting · Raleigh, NC

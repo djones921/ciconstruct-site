@@ -345,14 +345,43 @@ def build_404():
     return {"title": f"Page not found | {S['company']}", "description": "That page is not here."}, body, '<meta name="robots" content="noindex">'
 
 
+def holding_page():
+    """The whole site as one neutral page while `status: offline` is set in content/site.yml: no navigation, no
+    e-mail addresses, no indexing. Every page path serves it so old links do not 404 and nothing else is reachable."""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(S["company"])}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+<style>html,body{{margin:0;height:100%;background:#050505;color:#E6E9EB;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}
+main{{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 16px;box-sizing:border-box}}
+img{{width:min(420px,80vw);height:auto}}p{{margin:28px 0 0;font-size:1.05rem;color:#B8C0C6;max-width:34rem;line-height:1.6}}small{{margin-top:40px;color:#6F7A82}}</style>
+</head>
+<body><main><img src="/assets/img/logo-horizontal-dark.png" alt="{e(S["company"])}" width="1200" height="299">
+<p>{e(S.get("offline_message") or "Our website is being prepared and will be back shortly.")}</p>
+<small>© {YEAR} {e(S["legal_name"])}</small></main></body>
+</html>
+"""
+
+
 PAGES = {"index.html": build_home, "capabilities.html": build_capabilities, "projects.html": build_projects, "safety.html": build_safety,
          "about.html": build_about, "careers.html": build_careers, "contact.html": build_contact, "privacy.html": build_privacy, "404.html": build_404}
+OFFLINE = (S.get("status") or "live").strip().lower() == "offline"
 for path, fn in PAGES.items():
+    if OFFLINE:
+        (ROOT / path).write_text(holding_page())
+        continue
     c, body, extra = fn()
     (ROOT / path).write_text(layout(path=path, title=c["title"], description=c["description"], body=body, extra_head=extra))
 
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-urls = [p for p in PAGES if p != "404.html"]
+(ROOT / "robots.txt").write_text("User-agent: *\nDisallow: /\n" if OFFLINE else f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+urls = [] if OFFLINE else [p for p in PAGES if p != "404.html"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}/{'' if u == 'index.html' else u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 (ROOT / "site.webmanifest").write_text('{"name":"Cameron Industrial Construction","short_name":"Cameron","icons":[{"src":"/assets/img/icon-180.png","sizes":"180x180","type":"image/png"},{"src":"/assets/img/icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#050505","background_color":"#050505","display":"browser","start_url":"/"}\n')
@@ -360,4 +389,4 @@ urls = [p for p in PAGES if p != "404.html"]
 (ROOT / ".well-known" / "security.txt").write_text(f"Contact: mailto:{S['emails']['security']}\nExpires: {YEAR + 1}-12-31T00:00:00.000Z\nPreferred-Languages: en\nCanonical: {SITE}/.well-known/security.txt\n")
 (ROOT / "CNAME").write_text("ciconstruct.com\n")
 (ROOT / ".nojekyll").write_text("")
-print("built", len(PAGES), "pages from content/")
+print("built", len(PAGES), "pages from content/", "(OFFLINE holding page)" if OFFLINE else "")
