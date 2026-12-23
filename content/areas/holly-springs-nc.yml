@@ -1,0 +1,31 @@
+order: 4
+label: Holly Springs
+place: Holly Springs, NC
+title: Pharmaceutical Contractor in Holly Springs, NC | Cameron
+description: Pharmaceutical and industrial general contractor serving Holly Springs, NC with GMP manufacturing construction, cleanrooms, process utilities and CQV turnover.
+eyebrow: Holly Springs, North Carolina
+h1: Pharmaceutical and industrial contractor in Holly Springs, NC
+lead: We have delivered work in Holly Springs, one of the fastest growing biomanufacturing towns in North Carolina.
+intro:
+- Holly Springs has become a center for large-scale biologics and vaccine manufacturing. Cameron Industrial Construction has completed work here and supports owners as their sites move from construction into operation.
+- Once a plant is in production, every later project has to be built around it. That is the work we do every day, with clean-build protocols, permit-to-work control and turnover documents ready for qualification.
+scope_title: Work we deliver in Holly Springs
+scope:
+- GMP manufacturing construction and upgrades
+- Cleanroom construction, penetrations and remediation
+- WFI, clean steam and process piping
+- Equipment installation and utility tie-ins
+- Commissioning support and turnover packages
+- Shutdown and outage projects
+sections:
+- title: Built for plants that are already running
+  body:
+  - Our crews follow the owner's contractor safety program, complete site-specific orientation and plan every tie-in with operations before work begins.
+faqs:
+- q: Have you worked in Holly Springs?
+  a: Yes. We have completed work in Holly Springs and serve pharmaceutical and industrial owners across southern Wake County.
+- q: Do you work inside operating biomanufacturing plants?
+  a: Yes. Every project we deliver is inside an operating facility.
+- q: How far is Holly Springs from your office?
+  a: Our office is in Raleigh, a short drive from Holly Springs.
+services: [gmp-manufacturing-construction, cleanroom-construction, commissioning-and-turnover]

@@ -1,5 +1,5 @@
 path,title_chars,description_chars,body_words,schema_blocks
-/,54,147,677,1
+/,54,147,684,1
 capabilities/,50,153,448,1
 capabilities/gmp-manufacturing-construction/,54,154,577,1
 capabilities/process-piping-and-utilities/,56,155,529,1
@@ -19,16 +19,18 @@ projects/plant-paging-system/,54,151,131,1
 projects/interstitial-remediation/,46,153,131,1
 projects/acetic-acid-transfer-line/,47,150,144,1
 projects/sterilizer-steam-and-erc-header/,52,150,150,1
-service-areas/,52,153,335,1
+service-areas/,52,153,377,1
 service-areas/clayton-nc/,57,156,335,1
 service-areas/raleigh-nc/,54,160,286,1
+service-areas/durham-nc/,53,156,338,1
+service-areas/holly-springs-nc/,56,159,307,1
 safety/,49,145,325,1
 about/,51,146,344,1
 insights/,54,151,148,1
 insights/choosing-a-pharmaceutical-general-contractor/,58,155,867,1
 insights/building-inside-an-operating-plant/,53,151,846,1
 insights/cqv-turnover-for-general-contractors/,59,150,813,1
-faq/,60,158,463,1
+faq/,60,158,497,1
 subcontractors/,60,159,167,1
 careers/,56,149,192,1
 contact/,53,147,118,1

@@ -4,10 +4,15 @@ status: offline
 offline_message: Our website is being prepared and will be back shortly.
 # content_date: the date stamped on the sitemap and the privacy notice. Change it when content changes.
 content_date: 2026-12-23
+# towns with a page of their own are in content/areas/
 # Optional business facts. Leave empty until confirmed; when filled they appear in the footer, the contact page and the structured data.
 # license: {name: NC General Contractor License, number: '00000'}     hours: [{label: 'Monday to Friday, 8 am to 5 pm', days: [Monday, ...], opens: '08:00', closes: '17:00'}]
 # geo: {lat: 35.0, lng: -78.0}
 license:
+  name: NC General Contractor License
+  number: L.106266
+  classification: Building
+  holder: StratX Industrial Construction, Inc.
 hours:
 geo:
 profiles:

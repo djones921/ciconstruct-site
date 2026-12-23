@@ -1,0 +1,31 @@
+order: 3
+label: Durham
+place: Durham, NC
+title: Industrial Contractor in Durham and RTP, NC | Cameron
+description: Industrial and pharmaceutical general contractor serving Durham and Research Triangle Park, NC with labs, cleanrooms, process utilities and live-plant work.
+eyebrow: Durham, North Carolina
+h1: Industrial and pharmaceutical contractor in Durham, NC
+lead: We have delivered work in Durham and serve owners across Durham County and Research Triangle Park from our Raleigh office.
+intro:
+- Durham and Research Triangle Park hold one of the largest concentrations of pharmaceutical, biotech and research facilities in the country. Cameron Industrial Construction has completed work in Durham and brings the same methods here that we use on every operating site.
+- Projects in this area are often laboratory and manufacturing renovations in buildings that stay occupied. We plan around the people and the science already in the building.
+scope_title: Work we deliver in Durham and RTP
+scope:
+- Laboratory and QC lab construction and upfits
+- Cleanroom and controlled-environment construction
+- GMP manufacturing renovations and expansions
+- Process piping, lab gases and clean utilities
+- Phased work in occupied research and production buildings
+- Construction management and preconstruction
+sections:
+- title: Close enough to be there every day
+  body:
+  - Durham and Research Triangle Park are a short drive from our Raleigh office. The people who price your project are the people on your site.
+faqs:
+- q: Have you worked in Durham?
+  a: Yes. We have completed work in Durham and serve owners across Durham County and Research Triangle Park.
+- q: Do you build laboratories in Research Triangle Park?
+  a: Yes. Laboratory construction, upfits and equipment replacement are a regular part of our work.
+- q: Can you work in an occupied research building?
+  a: Yes. We phase the work, contain dust and vibration, and agree utility outages with the building's users in advance.
+services: [laboratory-construction, cleanroom-construction, gmp-manufacturing-construction]

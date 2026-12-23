@@ -96,7 +96,8 @@ def org_node():
     if S.get("phone"): n["telephone"] = S["phone"]
     if S.get("geo"): n["geo"] = {"@type": "GeoCoordinates", "latitude": S["geo"]["lat"], "longitude": S["geo"]["lng"]}
     if S.get("hours"): n["openingHoursSpecification"] = [{"@type": "OpeningHoursSpecification", "dayOfWeek": h["days"], "opens": h["opens"], "closes": h["closes"]} for h in S["hours"]]
-    if S.get("license"): n["hasCredential"] = {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": S["license"]["name"], "identifier": S["license"]["number"]}
+    if S.get("license"): n["hasCredential"] = {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": S["license"]["name"] + ", " + S["license"]["classification"] + " classification", "identifier": S["license"]["number"],
+                                                 "recognizedBy": {"@type": "Organization", "name": "North Carolina Licensing Board for General Contractors"}}
     same = [u for u in (S.get("profiles") or {}).values() if u]
     if same: n["sameAs"] = same
     return n
@@ -125,7 +126,7 @@ def layout(*, path, title, description, body, extra_head="", noindex=False):
     canonical = url(path)
     a = S["address"]
     phone = f"<br>{e(S['phone'])}" if S.get("phone") else ""
-    lic = f"<br>{e(S['license']['name'])} {e(S['license']['number'])}" if S.get("license") else ""
+    lic = f"<br>{e(S['license']['name'])} {e(S['license']['number'])} · {e(S['license']['classification'])}" if S.get("license") else ""
     flist = lambda items: "".join(f'<li><a href="/{h}">{e(l)}</a></li>' for l, h in items)
     return f"""<!DOCTYPE html>
 <html lang="en-US">
