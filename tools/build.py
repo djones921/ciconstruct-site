@@ -4,6 +4,9 @@ Edit words, projects, people and photos in content/*.yml (through Claude; see CL
 repository root (index.html, capabilities.html, ...); GitHub Pages serves the files as they are."""
 from pathlib import Path
 import datetime
+import hashlib
+import os
+import shutil
 import html as H
 
 import yaml
@@ -345,7 +348,17 @@ def build_404():
     return {"title": f"Page not found | {S['company']}", "description": "That page is not here."}, body, '<meta name="robots" content="noindex">'
 
 
-def holding_page():
+HOLDING_CSS = """html,body{margin:0;height:100%;background:#050505;color:#E6E9EB;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 16px;box-sizing:border-box}
+img{width:min(420px,80vw);height:auto}p{margin:28px 0 0;font-size:1.05rem;color:#B8C0C6;max-width:34rem;line-height:1.6}small{margin-top:40px;color:#6F7A82}"""
+# With the preview on, the holding page carries the full site's policy: the unlocked page is written into this document.
+GATE_CSP = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://*.supabase.co; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+PREVIEW_PASSWORD = os.environ.get("PREVIEW_PASSWORD", "")
+PREVIEW_SALT = bytes.fromhex("5f0c9a41d27e83b6a4c1e09d7732fb18")   # public by design; the password is the secret
+PREVIEW_ITERATIONS = 600_000
+
+
+def holding_page(gate=False):
     """The whole site as one neutral page while `status: offline` is set in content/site.yml: no navigation, no
     e-mail addresses, no indexing. Every page path serves it so old links do not 404 and nothing else is reachable."""
     return f"""<!DOCTYPE html>
@@ -355,13 +368,11 @@ def holding_page():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(S["company"])}</title>
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="{GATE_CSP if gate else "default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none'"}">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
-<style>html,body{{margin:0;height:100%;background:#050505;color:#E6E9EB;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}}
-main{{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 16px;box-sizing:border-box}}
-img{{width:min(420px,80vw);height:auto}}p{{margin:28px 0 0;font-size:1.05rem;color:#B8C0C6;max-width:34rem;line-height:1.6}}small{{margin-top:40px;color:#6F7A82}}</style>
+{'<link rel="stylesheet" href="/assets/holding.css"><link rel="stylesheet" href="/assets/gate.css"><script src="/assets/gate.js"></script>' if gate else "<style>" + HOLDING_CSS + "</style>"}
 </head>
 <body><main><img src="/assets/img/logo-horizontal-dark.png" alt="{e(S["company"])}" width="1200" height="299">
 <p>{e(S.get("offline_message") or "Our website is being prepared and will be back shortly.")}</p>
@@ -373,9 +384,26 @@ img{{width:min(420px,80vw);height:auto}}p{{margin:28px 0 0;font-size:1.05rem;col
 PAGES = {"index.html": build_home, "capabilities.html": build_capabilities, "projects.html": build_projects, "safety.html": build_safety,
          "about.html": build_about, "careers.html": build_careers, "contact.html": build_contact, "privacy.html": build_privacy, "404.html": build_404}
 OFFLINE = (S.get("status") or "live").strip().lower() == "offline"
+# Private preview (offline only): with PREVIEW_PASSWORD set at build time, each real page is encrypted (AES-256-GCM,
+# key from PBKDF2-SHA256) into assets/preview/, and the holding page loads assets/gate.js, which asks for the password
+# after five quick clicks on the logo and decrypts in the browser. Nothing readable is published. Going live removes it.
+GATE = OFFLINE and bool(PREVIEW_PASSWORD)
+PREVIEW_DIR = ROOT / "assets" / "preview"
+shutil.rmtree(PREVIEW_DIR, ignore_errors=True)
+(ROOT / "assets" / "holding.css").unlink(missing_ok=True)
+if GATE:
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    _key = hashlib.pbkdf2_hmac("sha256", PREVIEW_PASSWORD.encode(), PREVIEW_SALT, PREVIEW_ITERATIONS, 32)
+    PREVIEW_DIR.mkdir(parents=True)
+    (ROOT / "assets" / "holding.css").write_text(HOLDING_CSS + "\n")
 for path, fn in PAGES.items():
     if OFFLINE:
-        (ROOT / path).write_text(holding_page())
+        (ROOT / path).write_text(holding_page(GATE))
+        if GATE:
+            c, body, extra = fn()
+            page = layout(path=path, title=c["title"], description=c["description"], body=body, extra_head=extra)
+            iv = os.urandom(12)
+            (PREVIEW_DIR / (path[:-5] + ".bin")).write_bytes(iv + AESGCM(_key).encrypt(iv, page.encode(), None))
         continue
     c, body, extra = fn()
     (ROOT / path).write_text(layout(path=path, title=c["title"], description=c["description"], body=body, extra_head=extra))
@@ -389,4 +417,4 @@ urls = [] if OFFLINE else [p for p in PAGES if p != "404.html"]
 (ROOT / ".well-known" / "security.txt").write_text(f"Contact: mailto:{S['emails']['security']}\nExpires: {YEAR + 1}-12-31T00:00:00.000Z\nPreferred-Languages: en\nCanonical: {SITE}/.well-known/security.txt\n")
 (ROOT / "CNAME").write_text("ciconstruct.com\n")
 (ROOT / ".nojekyll").write_text("")
-print("built", len(PAGES), "pages from content/", "(OFFLINE holding page)" if OFFLINE else "")
+print("built", len(PAGES), "pages from content/", ("(OFFLINE holding page, private preview on)" if GATE else "(OFFLINE holding page)") if OFFLINE else "")

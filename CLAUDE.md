@@ -43,3 +43,13 @@ the changed page in a browser (Playwright) at desktop and phone widths, and chec
 `status` in `content/site.yml`: `live` builds the full site; `offline` makes every page the neutral holding page in
 `tools/build.py` (logo, one sentence from `offline_message`, no links or e-mail, `noindex`, robots Disallow). Change the
 value, run the build, commit; the Pages workflow deploys it. Taken offline 2026-12-15 at Drew's request.
+
+## Private preview while offline
+
+While `status: offline`, the repository secret `PREVIEW_PASSWORD` (set by Drew, never in the repo or chat) turns on a
+private preview: the build encrypts each real page into `assets/preview/*.bin` (AES-256-GCM, PBKDF2-SHA256) and the
+holding page loads `assets/gate.js`. Five quick clicks on the logo show a password box; the pages are decrypted in the
+browser for that tab. No secret, or `status: live`, and none of it is built. The committed HTML is always the plain
+holding page; the gated copy exists only in the deployed build. Images under `assets/img` are not encrypted, and this
+repository's `content/` is as private as the repository itself. To test locally: `PREVIEW_PASSWORD=... python3 tools/build.py`
+(needs `cryptography`), then rebuild without it before committing.

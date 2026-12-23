@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Rebuild pages from content/ with tools/build.py
-        run: pip install -q pyyaml && python3 tools/build.py && git diff --exit-code --stat -- '*.html' sitemap.xml || echo "::warning::committed HTML differs from the generator output; the deployed copy is the regenerated one"
+        env:
+          PREVIEW_PASSWORD: ${{ secrets.PREVIEW_PASSWORD }}
+        run: pip install -q pyyaml cryptography && python3 tools/build.py
       - name: Contact form configuration (public values from repository variables)
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
