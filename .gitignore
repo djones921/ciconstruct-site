@@ -2,3 +2,4 @@ node_modules/
 _site/
 assets/preview/
 assets/holding.css
+.lighthouseci/

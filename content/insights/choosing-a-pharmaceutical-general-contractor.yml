@@ -1,0 +1,39 @@
+order: 1
+date: 2026-12-23
+title: How to Choose a GC for a Pharmaceutical Facility | Cameron
+description: Seven questions that separate a general contractor who can build inside a GMP facility from one who cannot, written for pharmaceutical project teams in NC.
+h1: How to choose a general contractor for a pharmaceutical facility
+lead: Price matters, but in a regulated plant the wrong contractor costs far more than the difference between two bids. These are the questions worth asking first.
+sections:
+- h: Start with where they have worked
+  p:
+  - A contractor's history tells you more than a proposal does. Ask how much of their work in the last three years took place inside operating pharmaceutical or biotech facilities, and how much was new construction on an empty site. The two are different trades.
+  - Building in a greenfield shell rewards speed and volume. Building next to a running production line rewards planning, restraint and communication. A general contractor who has spent years on live campuses will already know how to read a site's procedures, work with its permit system and respect its change control. One who has not will learn those lessons on your project.
+- h: Ask how they plan a shutdown
+  p:
+  - Almost every pharmaceutical project includes at least one tie-in to an existing utility, and that tie-in usually needs an outage. Ask the contractor to describe, step by step, how they plan one.
+  - A good answer covers isolation points agreed with operations, verification that the system is isolated before work starts, prefabrication and pre-testing so the outage is used only for the connection, and the test that proves the system can return to service. It also names who decides to stop if something unexpected is found. If the answer is vague, the outage will be too.
+- h: Look at their clean-build plan
+  p:
+  - Cleanliness is not a final cleaning at the end of the job. In and around classified space it is a discipline that starts on the first day. Ask to see a clean-build plan from a past project.
+  - It should define cleanliness stages, who may enter at each stage, how materials are wiped down and brought in, what gowning applies and how each area is released to the next stage. It should also describe containment for work beside rooms that stay in service. A contractor who audits cleanliness every working day will be able to show you the records.
+- h: Find out how they control high-risk work
+  p:
+  - Hot work, line breaks, confined space entry, lockout and tagout, crane lifts and penetrations through classified walls all need formal control. Ask what permit-to-work system the contractor uses, how permits are requested and approved, and where the signed records end up.
+  - Then ask how that system fits with your own. On an operating site the contractor's process should sit inside the owner's contractor safety program, not replace it. Ask for the safety manual and the current experience modification rate letter as well. A contractor who is confident in their record will send both without hesitation.
+- h: Ask what you will receive at turnover
+  p:
+  - For a regulated facility the turnover package matters as much as the installation. Ask for a sample table of contents from a recent project.
+  - Look for inspection and test plans agreed before work began, weld maps and logs, material certificates with traceability, pressure and leak test records, cleaning and passivation records, as-built drawings and equipment data. Ask when those records are assembled. If the answer is at the end, expect gaps. If the answer is as the work is done, and by system, your validation team will be able to start qualification the day the system is handed over.
+- h: Check who will be on site
+  p:
+  - Large proposals are often presented by senior people who then hand the project to someone else. Ask who will run the job day to day, how many other projects they will carry, and whether the person who priced the work will be on the site.
+  - On a live campus, continuity matters. A supervisor who knows the building, the procedures and the owner's team prevents more problems than any report.
+- h: Test their numbers
+  p:
+  - Finally, ask how cost is reported. You should expect monthly pay applications that tie to a schedule of values, backed by subcontractor invoices, lien waivers and current insurance certificates. On construction management work you should be able to see the same numbers the contractor sees.
+  - A contractor with strong project controls will welcome the question. It is the simplest way to tell whether a low bid will stay low.
+- h: The short version
+  p:
+  - Choose a general contractor whose normal working day already looks like your project. Experience in operating facilities, a real shutdown plan, clean-build discipline, permit control, turnover built for qualification, a stable site team and transparent cost reporting are the seven things to check. Price comes after.
+services: [gmp-manufacturing-construction, construction-management]

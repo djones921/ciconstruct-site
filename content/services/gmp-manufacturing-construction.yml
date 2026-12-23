@@ -1,0 +1,45 @@
+order: 1
+icon: gmp
+label: GMP manufacturing construction
+card: Process suites, fill-finish and utility upgrades built to cGMP with clean-build protocols, in and around operating production.
+title: cGMP Facility Construction in North Carolina | Cameron
+description: General contractor for cGMP manufacturing suites, fill-finish areas and production upgrades on operating pharmaceutical campuses in Raleigh and across NC.
+eyebrow: GMP manufacturing
+h1: cGMP facility construction in North Carolina
+lead: Production suites, fill-finish areas and equipment installations built to cGMP expectations, inside plants that keep making product while we work.
+intro:
+- Cameron Industrial Construction is a Raleigh general contractor that builds and modifies GMP manufacturing space for pharmaceutical and biotech owners. Our crews work inside operating plants every day, so clean-build discipline, change control and permit-to-work are routine for us.
+- Most of our manufacturing work is renovation and expansion. A new vessel, a relocated line, a suite that changes classification or a utility that has to reach a new point of use. We plan each of those around the production calendar and hand the space back ready for qualification.
+scope_title: What we build
+scope:
+- Process suites and production rooms, new and renovated
+- Equipment setting, rigging and installation with vendor coordination
+- Process piping, clean utilities and hygienic tie-ins
+- Architectural finishes for classified and controlled space
+- Electrical, instrumentation and controls for process equipment
+- Penetrations, interstitial work and ceiling access above production
+- Phased demolition and temporary containment
+sections:
+- title: How a GMP project runs with us
+  body:
+  - We start with the owner's user requirements and quality expectations, then build the schedule backward from the dates the facility cannot move, such as a shutdown window, a campaign start or a validation milestone.
+  - During construction every high-risk task is permitted, every working day ends with a cleanliness and safety audit, and documentation is assembled as the work progresses. Weld maps, material certificates, pressure tests and as-builts are part of the build, so the turnover package is complete when the work is.
+- title: Who it is for
+  body:
+  - Facility, engineering and project teams at pharmaceutical, biologics and API manufacturers who need a contractor that can work next to live production without putting a batch at risk.
+why:
+- Every project we deliver is inside an operating facility
+- One schedule for mechanical, electrical, controls and architectural trades
+- Turnover packages your validation team can use for IOQ
+- Project controls that reconcile every subcontractor invoice and pay application
+faqs:
+- q: Can you work in a facility that is in production?
+  a: Yes. All of our work takes place in operating facilities. We plan around production hours, use containment and controlled access, and schedule tie-ins inside agreed outage windows.
+- q: Do you self-perform or subcontract the trades?
+  a: Both. We self-perform selected scope and manage specialty trade partners under one schedule, with insurance and safety records checked before anyone mobilizes.
+- q: What does your turnover package include?
+  a: Weld maps and material certificates, pressure and leak test records, as-built drawings, equipment data and commissioning records, organized so your CQV team can begin qualification without chasing documents.
+- q: Where do you work?
+  a: We are based in Raleigh and serve pharmaceutical and industrial campuses across the Research Triangle and eastern North Carolina, including Clayton, Holly Springs, Durham and Research Triangle Park.
+related: [cleanroom-construction, process-piping-and-utilities, commissioning-and-turnover]
+article: cqv-turnover-for-general-contractors

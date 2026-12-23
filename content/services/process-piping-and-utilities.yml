@@ -1,0 +1,46 @@
+order: 2
+icon: mep
+label: Process piping and clean utilities
+card: 'WFI, clean steam, purified water, process piping, compressed air and chilled water: coordinated with your equipment vendors and your utilities group.'
+title: Process Piping and Clean Utility Contractor NC | Cameron
+description: Process piping, WFI, clean steam, purified water and plant utility installation for pharmaceutical and industrial facilities in Raleigh and North Carolina.
+eyebrow: Process utilities and mechanical
+h1: Process piping and clean utility installation in North Carolina
+lead: WFI, clean steam, purified water, process piping and plant utilities, installed and modified around your production calendar.
+intro:
+- Utility work is where most live-facility projects are won or lost. A single tie-in can touch production, quality and EHS at once. Cameron Industrial Construction plans every tie-in with your utilities group and commissions each system with your engineers.
+- We install new systems and modify existing ones, from a relocated relief valve delivered in one outage to the process mechanical, electrical and controls scope for a new water-reuse facility on an operating API campus.
+scope_title: Systems we install and modify
+scope:
+- Water for injection, purified water and clean steam
+- Stainless and hygienic process piping, including chemical transfer lines
+- Nitrogen, compressed air and process gases
+- Chilled water, plant steam and condensate
+- Wastewater, neutralization and water reuse
+- Clean-in-place supply and return
+- Insulation, supports, pads and pipe racks
+- Electrical, instrumentation and controls for the systems above
+sections:
+- title: Planning the tie-in
+  body:
+  - Before any line is opened we agree the isolation points, the outage window, the cleaning and passivation plan and the test that will prove the system is ready to return to service. Line break and lockout permits are issued through our permit-to-work system and filed to the project record.
+  - Where a shutdown is short, we prefabricate, pre-test and stage everything we can so the outage itself is only the tie-in.
+- title: Who it is for
+  body:
+  - Utilities, engineering and maintenance teams that need a contractor who understands what a failed tie-in costs a production site, and plans accordingly.
+why:
+- Material traceability on process piping
+- Inspection and test plans agreed before the first weld
+- Outage work planned to the hour with operations and EHS
+- Commissioning support alongside your process engineers
+faqs:
+- q: Can you complete utility tie-ins during a short shutdown?
+  a: Yes. Much of our utility work is delivered inside planned outages. We prefabricate and pre-test where possible so the shutdown is used only for the connection and the return to service.
+- q: Do you handle passivation and testing?
+  a: Yes. Cleaning, passivation, pressure testing and the records for each are part of our scope on stainless process and clean utility systems.
+- q: Do you provide the electrical and controls scope as well?
+  a: Yes. We deliver mechanical, electrical, instrumentation and controls under one schedule so that one team owns the system from the pipe to the signal.
+- q: What size of project do you take on?
+  a: From a single valve relocation completed in a day to multi-trade, multi-year utility facilities.
+related: [live-facility-construction, gmp-manufacturing-construction, commissioning-and-turnover]
+article: building-inside-an-operating-plant

@@ -1,6 +1,5 @@
-title: Capabilities | Cameron Industrial Construction
-description: GMP manufacturing, process utilities, cleanrooms, laboratories, commissioning and live-facility construction
-  for life sciences owners.
+title: Industrial Construction Capabilities, NC | Cameron
+description: GMP manufacturing, process piping and utilities, cleanrooms, laboratories, commissioning and live-facility construction for owners across North Carolina.
 hero:
   eyebrow: Capabilities
   headline: What we build
@@ -24,6 +23,9 @@ utilities:
   - Electrical and controls
   - Instrumentation
   - Insulation
+markets:
+  eyebrow: Markets
+  title: Who we build for
 delivery:
   eyebrow: Delivery
   title: Delivery methods that fit the work

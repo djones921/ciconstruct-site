@@ -1,0 +1,45 @@
+order: 5
+icon: cx
+label: Commissioning and turnover
+card: IOQ-ready turnover packages, FAT/SAT coordination and close work with your CQV team so qualification starts on day one.
+title: Commissioning and Turnover for Pharma Projects NC | Cameron
+description: Construction turnover packages, FAT and SAT coordination and commissioning support that let your CQV team begin qualification on day one. Raleigh, NC.
+eyebrow: Commissioning and turnover
+h1: Commissioning and turnover for pharmaceutical projects in North Carolina
+lead: Systems tested, documented and handed over in a form your validation team can use.
+intro:
+- On a regulated project the building is not finished until the documents are. Cameron Industrial Construction treats documentation as part of the build. We assemble turnover packages as the work progresses, so they are complete when the system is.
+- We work closely with the owner's commissioning, qualification and validation team throughout the project. The aim is simple. When we hand over a system, qualification can begin without a search for missing records.
+scope_title: What we deliver
+scope:
+- Inspection and test plans agreed before work starts
+- Weld maps, weld logs and material certificates
+- Pressure, leak and flushing records
+- Cleaning and passivation records
+- As-built drawings and equipment data
+- FAT and SAT coordination with equipment vendors
+- Punch lists tracked to zero
+sections:
+- title: Turnover by system
+  body:
+  - We organize the project by system, not only by area. Each system has a defined boundary, a list of required records and a walk-down with the owner before it is offered for turnover.
+  - That approach lets your team start qualification on completed systems while construction continues elsewhere.
+- title: Who it is for
+  body:
+  - CQV leads, quality teams and project managers who have received a box of loose paper at the end of a project and do not want another one.
+why:
+- Documentation built with the work, not after it
+- Material traceability on process piping
+- One point of contact for vendor FAT and SAT dates
+- Closeout tracked to zero open items
+faqs:
+- q: What is a construction turnover package?
+  a: It is the set of records that proves a system was built as designed, including weld records, material certificates, test records and as-built drawings. Your validation team uses it as the basis for qualification.
+- q: Do you perform qualification?
+  a: No. Qualification belongs to the owner or their CQV provider. Our role is to deliver systems and records that make qualification straightforward.
+- q: When do you start assembling turnover documents?
+  a: On the first day of construction. Records are collected and reviewed as each activity is completed.
+- q: Can turnover be phased?
+  a: Yes. We turn over by system so that qualification can begin on finished systems while other work continues.
+related: [gmp-manufacturing-construction, process-piping-and-utilities, construction-management]
+article: cqv-turnover-for-general-contractors

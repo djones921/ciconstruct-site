@@ -53,3 +53,16 @@ browser for that tab. No secret, or `status: live`, and none of it is built. The
 holding page; the gated copy exists only in the deployed build. Images under `assets/img` are not encrypted, and this
 repository's `content/` is as private as the repository itself. To test locally: `PREVIEW_PASSWORD=... python3 tools/build.py`
 (needs `cryptography`), then rebuild without it before committing.
+
+## SEO program (2026-12-23)
+
+- Pages live in folders with a trailing slash (`/capabilities/cleanroom-construction/`). Content: `content/services`, `content/markets`,
+  `content/areas`, `content/insights`, `content/projects`, plus `faq.yml`, `areas.yml`, `insights.yml`, `subcontractors.yml`.
+- To add a service, market, town or article: copy a file in the matching folder, change the words, run the build. The page, footer link,
+  sitemap entry, llms.txt line and structured data follow from the file.
+- The build stops on: title over 60 characters, description outside 140 to 160, more or fewer than one h1, an em dash, placeholder text,
+  or a schema `@id` that is not defined. Fix the content, do not loosen the check.
+- Facts not yet confirmed (phone, hours, license, geo, profiles) are empty keys in `content/site.yml`. Never invent them. Do not add a town
+  page without a real project there, and do not claim design-build.
+- `SITE_STATUS=live python3 tools/build.py` builds the real pages for testing while `status: offline` stays set. Rebuild without it before committing.
+- `content_date` in `content/site.yml` stamps the sitemap; change it when content changes. Plans and results are in `docs/`.

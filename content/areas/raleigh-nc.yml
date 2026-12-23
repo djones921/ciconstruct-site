@@ -1,0 +1,30 @@
+order: 2
+label: Raleigh
+place: Raleigh, NC
+title: Industrial General Contractor in Raleigh, NC | Cameron
+description: Raleigh, NC industrial general contractor and construction manager for pharmaceutical, biotech and manufacturing facilities across Wake County and the Triangle.
+eyebrow: Raleigh, North Carolina
+h1: Industrial general contractor in Raleigh, NC
+lead: Our office is at 2805 Sweetwill Lane in Raleigh, within reach of every major pharmaceutical campus in the Triangle.
+intro:
+- Cameron Industrial Construction is based in Raleigh. From here we serve pharmaceutical, biotech and industrial owners across Wake County and the wider Research Triangle.
+- Raleigh is home to laboratories, research buildings and manufacturing sites that need the same thing from a contractor. Work planned around operations, carried out cleanly and safely, and documented properly.
+scope_title: Work we deliver from Raleigh
+scope:
+- GMP manufacturing construction and upgrades
+- Cleanroom and laboratory construction
+- Process piping and clean utilities
+- Construction management and preconstruction
+- Small projects and change work on existing campuses
+sections:
+- title: Local, and on site every day
+  body:
+  - Our clients get the people who priced the work on the site every day. Being based in Raleigh keeps that promise practical for projects across Wake, Durham and Johnston counties.
+faqs:
+- q: Where is your office?
+  a: 2805 Sweetwill Lane, Raleigh, North Carolina 27606.
+- q: Do you only work in Raleigh?
+  a: No. We work across the Research Triangle and eastern North Carolina, and we travel for the right project.
+- q: Do you build commercial or residential projects?
+  a: No. We focus on pharmaceutical, biotech and industrial facilities.
+services: [construction-management, gmp-manufacturing-construction, cleanroom-construction]

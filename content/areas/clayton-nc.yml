@@ -1,0 +1,31 @@
+order: 1
+label: Clayton
+place: Clayton, NC
+title: Industrial Contractor in Clayton, NC | Cameron Industrial
+description: Industrial and pharmaceutical general contractor working in Clayton and Johnston County, NC since 2019. Process piping, utilities, labs and live-plant work.
+eyebrow: Clayton, North Carolina
+h1: Industrial and pharmaceutical contractor in Clayton, NC
+lead: We have worked continuously on an operating API manufacturing campus in Clayton since 2019.
+intro:
+- Clayton and Johnston County are home to some of the largest pharmaceutical manufacturing sites in North Carolina. It is where Cameron Industrial Construction does most of its work, and it is about a 30 minute drive from our Raleigh office.
+- Our Clayton projects in 2026 include a water-reuse facility, a QC autoclave replacement, a plant paging system, interstitial remediation above a production ceiling, a chemical transfer line and clean-steam modifications delivered during planned outages.
+scope_title: Work we deliver in Clayton
+scope:
+- Process mechanical, electrical and controls
+- Clean steam, process piping and utility tie-ins
+- Laboratory and QC equipment replacement
+- Interstitial and controlled-environment remediation
+- Building systems across operating manufacturing buildings
+- Shutdown and outage projects
+sections:
+- title: A contractor that knows the campus
+  body:
+  - Years on the same site mean our supervisors know the procedures, the permit requirements and the people. New projects start faster because orientation, badging and site rules are already part of how we work.
+faqs:
+- q: How long have you worked in Clayton?
+  a: Since 2019, continuously, on an operating API manufacturing campus.
+- q: Do you work for other owners in Johnston County?
+  a: Yes. We welcome pharmaceutical and industrial projects across Clayton, Smithfield and the rest of Johnston County.
+- q: How far is your office from Clayton?
+  a: Our office is in Raleigh, about 30 minutes from Clayton by road.
+services: [process-piping-and-utilities, live-facility-construction, laboratory-construction]

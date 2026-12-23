@@ -8,8 +8,9 @@
   function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
   function unb64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
   function pageName() {
-    var n = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
-    return /^(index|capabilities|projects|safety|about|careers|contact|privacy)$/.test(n) ? n : "404";
+    var p = location.pathname.replace(/^\/+/, "").replace(/\.html$/, "");
+    if (p === "" || /\/$/.test(p)) p += "index";
+    return /^[a-z0-9\-\/]+$/.test(p) ? p : "404";
   }
   function saved() { try { return sessionStorage.getItem(STORE); } catch (e) { return null; } }
   function keyFromPassword(pw) {
@@ -18,7 +19,8 @@
     });
   }
   function open(raw) {
-    return fetch("/assets/preview/" + pageName() + ".bin", { cache: "no-store" }).then(function (r) {
+    function get(name) { return fetch("/assets/preview/" + name + ".bin", { cache: "no-store" }); }
+    return get(pageName()).then(function (r) { return r.ok ? r : get("404"); }).then(function (r) {
       if (!r.ok) throw new Error("missing");
       return r.arrayBuffer();
     }).then(function (buf) {

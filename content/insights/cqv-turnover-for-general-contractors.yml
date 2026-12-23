@@ -1,0 +1,40 @@
+order: 3
+date: 2026-12-23
+title: What a GC Must Know About CQV Turnover | Cameron Industrial
+description: What commissioning, qualification and validation teams need from a general contractor at turnover, and how to build those records during construction.
+h1: What a general contractor must know about CQV turnover
+lead: In a regulated facility, construction is not complete until the owner can qualify what was built. The contractor's records decide how long that takes.
+sections:
+- h: Why turnover is different in a regulated plant
+  p:
+  - In most construction, turnover means a punch list, a set of manuals and a warranty. In a pharmaceutical or biotech facility it means something more. The owner has to demonstrate, with documented evidence, that each system was installed as designed and works as intended. That process is commissioning, qualification and validation, usually shortened to CQV.
+  - The general contractor does not perform qualification. But much of the evidence that qualification depends on is created during construction, by the contractor and its trade partners. If those records are incomplete, qualification stalls, and the facility cannot be used.
+- h: Know what the CQV team will ask for
+  p:
+  - The list varies by owner, but the core is consistent. For piping systems, the team will want weld maps and weld logs, welder qualifications, material certificates traceable to what was installed, slope verification where drainability matters, and pressure and leak test records. For stainless and hygienic systems they will also want cleaning and passivation records.
+  - For equipment, they will want vendor documentation, factory and site acceptance test results, and confirmation that the equipment was installed in line with the manufacturer's requirements. For the whole system, they will want as-built drawings that match what is in the field.
+  - A contractor who asks for this list at the start of the project, and prices the effort to produce it, is already ahead.
+- h: Agree the inspection and test plan before work starts
+  p:
+  - An inspection and test plan sets out, for each type of work, what will be checked, by whom, against what standard, and what record will be produced. Agreeing it with the owner before the first weld removes most arguments later.
+  - It also tells the trades what is expected. A welder who knows that every weld will be mapped and logged works differently from one who finds out afterward.
+- h: Build the package as the work is done
+  p:
+  - The most common failure is leaving documentation to the end. By then the pipe is insulated, the certificates are in a truck somewhere and the people who did the work have moved to another job.
+  - The better approach is to collect and review records as each activity is completed. Material certificates are checked when material arrives. Weld logs are updated daily. Test records are signed when the test is witnessed. The turnover package grows with the project, and gaps are found while they can still be fixed.
+- h: Organize by system
+  p:
+  - Qualification is carried out by system, so turnover should be too. Each system needs a defined boundary, usually marked on the drawings, and its own set of records.
+  - Organizing this way has a practical benefit. Completed systems can be walked down and handed over while construction continues elsewhere, which lets the CQV team start early and takes pressure off the end of the schedule.
+- h: Walk it down together
+  p:
+  - Before a system is offered for turnover, the contractor and the owner's team should walk it down against the drawings. Tags, flow direction, slopes, supports, access to instruments and valves, and labeling are all checked in the field.
+  - Items found are listed, assigned and closed. A system should not be offered with open items that affect qualification, and the list should be tracked until it reaches zero.
+- h: Coordinate vendors early
+  p:
+  - Equipment vendors control a large share of the documentation and the testing. Factory acceptance test dates, site acceptance test dates and the delivery of vendor documents all need to be in the construction schedule.
+  - A general contractor who manages those dates, and makes sure utilities are ready when the vendor arrives for site testing, prevents some of the most expensive delays on a project.
+- h: The short version
+  p:
+  - Learn what the CQV team needs before work starts. Agree the inspection and test plan. Collect records as the work is done, organize them by system, walk each system down with the owner and close every item. A contractor who works this way hands over a facility that can be qualified without delay.
+services: [commissioning-and-turnover, gmp-manufacturing-construction]

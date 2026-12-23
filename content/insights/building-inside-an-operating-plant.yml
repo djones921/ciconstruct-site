@@ -1,0 +1,39 @@
+order: 2
+date: 2026-12-23
+title: Building Inside an Operating Plant Without a Shutdown
+description: How construction is planned and carried out inside an operating pharmaceutical or industrial plant so that production continues and outages stay short.
+h1: Building inside an operating plant without a shutdown
+lead: Most capital projects in established plants have to be built while production carries on. Here is how that is done without an incident, a deviation or an unplanned outage.
+sections:
+- h: Accept that the plant comes first
+  p:
+  - In a new building the construction schedule drives everything. In an operating plant it does not. Production campaigns, cleaning cycles, quality holds and maintenance windows are fixed points, and the construction plan has to fit between them.
+  - The first step is therefore a conversation with operations, quality and EHS, not a schedule. Which areas can be entered and when. Which systems can be isolated and for how long. What must never be interrupted. Those answers become the frame the project is built inside.
+- h: Divide the work into what needs an outage and what does not
+  p:
+  - Very little of a typical project needs a system to be shut down. Supports can be installed, pipe can be prefabricated and pressure tested, cable can be pulled and equipment can be set while the plant runs. Only the final connections need an outage.
+  - Sorting the scope this way, early, changes the size of the shutdown. A tie-in that would take a week if everything were done in place can often be completed in a single shift when the new work has been prefabricated, tested and staged in advance.
+- h: Plan each tie-in as its own small project
+  p:
+  - Every connection to a live system deserves a written plan. It names the isolation points and who verifies them. It lists the tools, materials and spares that must be at the workface before the outage begins. It sets out the sequence hour by hour, the hold points, and the test that will prove the system is ready to return to service.
+  - It also sets out what happens if something unexpected is found, because in an older plant something usually is. Deciding in advance who makes the call, and what the fallback is, keeps a surprise from becoming an extended outage.
+- h: Control the high-risk tasks
+  p:
+  - Hot work beside solvent systems, line breaks on chemical service, entry into vessels and pits, electrical work on live distribution, lifts over operating equipment. These are the tasks that hurt people and stop plants, and each needs a permit that is requested, reviewed, approved and closed.
+  - A permit-to-work system only helps if it is used every time. That means making it easy to request a permit, making the approval visible, and keeping the signed record with the project. It also means the contractor's system works inside the owner's contractor safety program, so that there is one set of rules on the site.
+- h: Keep construction out of the product
+  p:
+  - Dust, fibers and debris travel. In a facility that makes medicine or fine chemicals, keeping them contained is as important as the work itself.
+  - Temporary barriers, negative pressure where it is needed, controlled entry points, material wipe-down and a cleaning routine at the end of every shift are the basic tools. For work near classified space, a clean-build plan agreed with the quality team sets the rules. Above production ceilings and in interstitial spaces, the plan also has to cover how tools and materials are accounted for, so that nothing is left behind.
+- h: Communicate more than feels necessary
+  p:
+  - The people who run the plant need to know what is happening tomorrow, not what happened last week. A short daily coordination with operations covers the areas being entered, the permits in force, the deliveries expected and any work that will make noise, vibration or odor.
+  - This habit prevents most conflicts. It also builds the trust that makes the next outage request easier to approve.
+- h: Finish cleanly
+  p:
+  - The last part of a live-plant project is the return to normal. Temporary barriers come down in a controlled way, the area is cleaned to the standard the plant requires, and the records for the work are handed over with the system.
+  - When the plant can pick up exactly where it left off, with documents in hand and nothing left to chase, the project was built properly.
+- h: The short version
+  p:
+  - Let the plant set the frame. Do everything possible before the outage. Treat each tie-in as its own plan. Permit the dangerous work, contain the dirty work and talk to operations every day. Projects built this way rarely need the long shutdown everyone feared at the start.
+services: [live-facility-construction, process-piping-and-utilities]

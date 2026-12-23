@@ -1,0 +1,41 @@
+order: 3
+label: Industrial and API manufacturing
+card: Process mechanical, utilities and plant upgrades for chemical, API and industrial manufacturers.
+title: Industrial Construction Contractor in NC | Cameron
+description: Industrial general contractor in Raleigh, NC for API, chemical and manufacturing plants, with process mechanical, utilities and upgrades in operating plants.
+eyebrow: Industrial and API manufacturing
+h1: Industrial construction contractor in North Carolina
+lead: Process mechanical, utilities and plant upgrades for manufacturers that cannot afford an unplanned outage.
+intro:
+- Cameron Industrial Construction is an industrial general contractor based in Raleigh. We have worked continuously on an API manufacturing campus in Clayton, North Carolina since 2019, delivering projects from single-day valve relocations to a multi-year water-reuse facility.
+- Industrial work rewards planning. We coordinate mechanical, electrical, controls, insulation, concrete, roofing, rigging and data trades under one schedule, and we build that schedule around the plant.
+scope_title: Typical industrial projects
+scope:
+- Process piping and chemical transfer lines
+- Utility facilities, including wastewater and water reuse
+- Equipment pads, foundations and pipe supports
+- Electrical, instrumentation and controls
+- Insulation and coatings
+- Relief, steam and header modifications during outages
+- Plant-wide communication and life-safety systems
+sections:
+- title: Built around the plant
+  body:
+  - Every project starts with the plant's constraints. Which lines can be isolated and when, what hazards are present, which routes are open to cranes and deliveries, and who has to sign before work begins.
+  - Our permit-to-work system covers hot work, line break, confined space, lockout and tagout, crane and rigging and more, so high-risk tasks are controlled and recorded.
+why:
+- Continuous work on an operating API campus since 2019
+- Multi-trade delivery under one schedule
+- Outage work planned to the hour
+- Project controls that owners can audit
+faqs:
+- q: Do you work in chemical and API plants?
+  a: Yes. We have worked continuously on an operating API manufacturing campus since 2019.
+- q: Can you complete work during a plant shutdown?
+  a: Yes. Shutdown and outage work is a regular part of our projects.
+- q: Which trades do you cover?
+  a: Mechanical, electrical, controls, insulation, concrete, roofing, walls, rigging and data, delivered under one schedule.
+- q: Do you handle small maintenance projects?
+  a: Yes. We deliver small capital and change work alongside larger projects on the same campus.
+services: [process-piping-and-utilities, live-facility-construction, construction-management]
+article: building-inside-an-operating-plant

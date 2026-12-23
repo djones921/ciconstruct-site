@@ -1,0 +1,27 @@
+name: SEO check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the live site (title, description, h1 and schema checks run inside the build)
+        env:
+          SITE_STATUS: live
+        run: |
+          pip install -q pyyaml && python3 tools/build.py
+          mkdir -p _site && rsync -a --exclude '.git' --exclude '.github' --exclude 'tools' --exclude 'content' --exclude 'docs' --exclude '_site' --exclude 'node_modules' ./ _site/
+          echo "window.CIC_CONFIG = {};" > _site/assets/config.js
+      - name: Links, assets and page basics
+        run: python3 tools/check_site.py _site
+      - name: Lighthouse budgets (median of three runs)
+        run: npx -y @lhci/cli@0.15.x autorun
