@@ -126,6 +126,7 @@ def layout(*, path, title, description, body, extra_head="", noindex=False):
     canonical = url(path)
     a = S["address"]
     phone = f"<br>{e(S['phone'])}" if S.get("phone") else ""
+    hrs = "".join(f"<br>{e(h['label'])}" for h in S.get("hours") or [])
     lic = f"<br>{e(S['license']['name'])} {e(S['license']['number'])} · {e(S['license']['classification'])}" if S.get("license") else ""
     flist = lambda items: "".join(f'<li><a href="/{h}">{e(l)}</a></li>' for l, h in items)
     return f"""<!DOCTYPE html>
@@ -171,7 +172,7 @@ def layout(*, path, title, description, body, extra_head="", noindex=False):
     <div class="fgrid">
       <div>
         <img src="/assets/img/logo-horizontal-dark.png" alt="{e(S["company"])}" width="1200" height="299" loading="lazy">
-        <address>{e(S["legal_name"])}<br>{e(a["street"])}<br>{e(a["city"])}, {e(a["state"])} {e(a["zip"])}{phone}{lic}<br>{e(S["service_area"])}</address>
+        <address>{e(S["legal_name"])}<br>{e(a["street"])}<br>{e(a["city"])}, {e(a["state"])} {e(a["zip"])}{phone}{hrs}{lic}<br>{e(S["service_area"])}</address>
       </div>
       <div><h2>Capabilities</h2><ul>{flist([(x["label"], f"capabilities/{x['slug']}/") for x in SERVICES])}</ul></div>
       <div><h2>Markets and areas</h2><ul>{flist([(x["label"], f"markets/{x['slug']}/") for x in MARKETS] + [("Service areas", "service-areas/")] + [(x["place"], f"service-areas/{x['slug']}/") for x in AREAS])}</ul></div>
