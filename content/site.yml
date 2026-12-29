@@ -1,9 +1,9 @@
 company: Cameron Industrial Construction
 # status: live shows the site; offline replaces every page with a neutral holding page (no links, no e-mail, noindex).
-status: offline
+status: live
 offline_message: Our website is being prepared and will be back shortly.
 # content_date: the date stamped on the sitemap and the privacy notice. Change it when content changes.
-content_date: 2026-12-23
+content_date: 2026-12-29
 # towns with a page of their own are in content/areas/
 # Optional business facts. Leave empty until confirmed; when filled they appear in the footer, the contact page and the structured data.
 # license: {display: Licensed NC General Contractor}     hours: [{label: 'Monday to Friday, 8 am to 5 pm', days: [Monday, ...], opens: '08:00', closes: '17:00'}]

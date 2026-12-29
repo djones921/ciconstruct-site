@@ -42,7 +42,7 @@ the changed page in a browser (Playwright) at desktop and phone widths, and chec
 
 `status` in `content/site.yml`: `live` builds the full site; `offline` makes every page the neutral holding page in
 `tools/build.py` (logo, one sentence from `offline_message`, no links or e-mail, `noindex`, robots Disallow). Change the
-value, run the build, commit; the Pages workflow deploys it. Taken offline 2026-12-15 at Drew's request.
+value, run the build, commit; the Pages workflow deploys it. Taken offline 2026-12-15 at Drew's request. Put back live 2026-12-29 at Drew's request.
 
 ## Private preview while offline
 
