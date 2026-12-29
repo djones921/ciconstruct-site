@@ -83,6 +83,12 @@ def url(path):
 ORG_ID, WEB_ID = SITE + "/#organization", SITE + "/#website"
 
 
+def tel_link():
+    """The company number as a tap-to-call link. US numbers only: digits are prefixed with +1."""
+    digits = "".join(ch for ch in str(S.get("phone") or "") if ch.isdigit())
+    return f'<a href="tel:+1{digits}">{e(S["phone"])}</a>' if digits else ""
+
+
 def org_node():
     a = S["address"]
     n = {"@type": "GeneralContractor", "@id": ORG_ID, "name": S["company"], "legalName": S["legal_name"], "alternateName": S["former_name"],
@@ -96,8 +102,7 @@ def org_node():
     if S.get("phone"): n["telephone"] = S["phone"]
     if S.get("geo"): n["geo"] = {"@type": "GeoCoordinates", "latitude": S["geo"]["lat"], "longitude": S["geo"]["lng"]}
     if S.get("hours"): n["openingHoursSpecification"] = [{"@type": "OpeningHoursSpecification", "dayOfWeek": h["days"], "opens": h["opens"], "closes": h["closes"]} for h in S["hours"]]
-    if S.get("license"): n["hasCredential"] = {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": S["license"]["name"] + ", " + S["license"]["classification"] + " classification", "identifier": S["license"]["number"],
-                                                 "recognizedBy": {"@type": "Organization", "name": "North Carolina Licensing Board for General Contractors"}}
+    if S.get("license"): n["hasCredential"] = {"@type": "EducationalOccupationalCredential", "credentialCategory": "license", "name": S["license"]["display"]}
     same = [u for u in (S.get("profiles") or {}).values() if u]
     if same: n["sameAs"] = same
     return n
@@ -125,9 +130,9 @@ def layout(*, path, title, description, body, extra_head="", noindex=False):
     nav = "".join(f'<a href="/{e(n["href"])}">{e(n["label"])}</a>' for n in S["nav"]) + f'<a class="btn" href="/contact/">{e(S["contact_button"])}</a>'
     canonical = url(path)
     a = S["address"]
-    phone = f"<br>{e(S['phone'])}" if S.get("phone") else ""
+    phone = f"<br>{tel_link()}" if S.get("phone") else ""
     hrs = "".join(f"<br>{e(h['label'])}" for h in S.get("hours") or [])
-    lic = f"<br>{e(S['license']['name'])} {e(S['license']['number'])} · {e(S['license']['classification'])}" if S.get("license") else ""
+    lic = f"<br>{e(S['license']['display'])}" if S.get("license") else ""
     flist = lambda items: "".join(f'<li><a href="/{h}">{e(l)}</a></li>' for l, h in items)
     return f"""<!DOCTYPE html>
 <html lang="en-US">
@@ -428,21 +433,21 @@ def build_projects():
 
 def build_project(p):
     path = f"projects/{p['slug']}/"; crumbs = [("Projects", "projects/"), (p["title"], path)]
-    place, year, setting = [x.strip() for x in p["meta"].split("·")]
+    year, setting = [x.strip() for x in p["meta"].split("·")]          # no location: clients have not approved naming sites
     c = {"title": p["page_title"], "description": p["page_description"]}
     body = f"""
 {page_hero({"eyebrow": p["tag"], "headline": p["title"], "lead": p["summary"]}, crumbs)}
 <section class="block"><div class="wrap split">
   <div class="pcard tall">{figure(p)}</div>
   <div><h2 class="h3">Project facts</h2>
-  <dl class="facts"><div><dt>Location</dt><dd>{e(place)}</dd></div><div><dt>Year</dt><dd>{e(year)}</dd></div><div><dt>Setting</dt><dd>{e(setting)}</dd></div><div><dt>Scope</dt><dd>{e(p["tag"])}</dd></div><div><dt>Client</dt><dd>Withheld under confidentiality. References on request.</dd></div></dl>
+  <dl class="facts"><div><dt>Year</dt><dd>{e(year)}</dd></div><div><dt>Setting</dt><dd>{e(setting)}</dd></div><div><dt>Scope</dt><dd>{e(p["tag"])}</dd></div><div><dt>Client and site</dt><dd>Withheld under confidentiality. References on request.</dd></div></dl>
   </div>
 </div></section>
 {related_block(p["services"], None, "Capabilities on this project")}
 {cta({"title": "Want to see a project up close?", "button": "Request references"})}
 """
     node = {"@type": "CreativeWork", "@id": url(path) + "#project", "name": p["title"], "description": p["summary"], "creator": {"@id": ORG_ID},
-            "locationCreated": {"@type": "Place", "name": place}, "dateCreated": year, "genre": p["tag"]}
+            "dateCreated": year, "genre": p["tag"]}
     return c, body, crumbs, "WebPage", [node]
 
 
@@ -529,7 +534,7 @@ def build_contact():
 {page_hero(c["hero"], crumbs)}
 <section class="block"><div class="wrap split">
   <div>
-    <h2 class="h3">{e(c["office_title"])}</h2><address class="muted">{e(S["legal_name"])}<br>{e(a["street"])}<br>{e(a["city"])}, {e(a["state"])} {e(a["zip"])}{f"<br>{e(S['phone'])}" if S.get("phone") else ""}{hours}</address>
+    <h2 class="h3">{e(c["office_title"])}</h2><address class="muted">{e(S["legal_name"])}<br>{e(a["street"])}<br>{e(a["city"])}, {e(a["state"])} {e(a["zip"])}{f"<br>{tel_link()}" if S.get("phone") else ""}{hours}</address>
     <h2 class="h3">{e(x["title"])}</h2>
     <p class="muted">{e(x["body"])}</p>
   </div>
