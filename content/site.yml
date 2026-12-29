@@ -26,7 +26,7 @@ service_area: Serving the Research Triangle and the US Southeast
 phone: '585-355-3047'
 contact_recipients: ''
 emails:
-  privacy: drew@ciconstruct.com
+  privacy: brendan@ciconstruct.com
   security: drew@ciconstruct.com
   fallback: brendan@ciconstruct.com,drew@ciconstruct.com
 nav:
