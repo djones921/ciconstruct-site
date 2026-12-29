@@ -49,8 +49,8 @@ sectors:
 - Medical devices
 - Research and QC laboratories
 stats:
-- value: '2019'
-  label: Working on the same pharmaceutical campus since
+- value: 25+
+  label: Years of combined team experience inside pharmaceutical facilities
 - value: '17'
   label: Projects delivered or under way in 2026
 - value: 100%
