@@ -10,11 +10,6 @@ content_date: 2026-12-23
 # geo: {lat: 35.0, lng: -78.0}
 license:
   display: Licensed NC General Contractor
-hours:
-- label: Open every day, 7 am to 7 pm
-  days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
-  opens: '07:00'
-  closes: '19:00'
 geo:
 profiles:
   google_business: ''
