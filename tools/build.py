@@ -91,7 +91,7 @@ def tel_link():
 
 def org_node():
     a = S["address"]
-    n = {"@type": "GeneralContractor", "@id": ORG_ID, "name": S["company"], "legalName": S["legal_name"], "alternateName": S["former_name"],
+    n = {"@type": "GeneralContractor", "@id": ORG_ID, "name": S["company"], "legalName": S["legal_name"],
          "url": SITE + "/", "logo": SITE + "/assets/img/icon-512.png", "image": SITE + "/assets/img/og.png",
          "description": load("home")["description"],
          "address": {"@type": "PostalAddress", "streetAddress": a["street"], "addressLocality": a["city"], "addressRegion": a["state_code"], "postalCode": a["zip"], "addressCountry": "US"},
@@ -131,7 +131,6 @@ def layout(*, path, title, description, body, extra_head="", noindex=False):
     canonical = url(path)
     a = S["address"]
     phone = f"<br>{tel_link()}" if S.get("phone") else ""
-    hrs = "".join(f"<br>{e(h['label'])}" for h in S.get("hours") or [])
     lic = f"<br>{e(S['license']['display'])}" if S.get("license") else ""
     flist = lambda items: "".join(f'<li><a href="/{h}">{e(l)}</a></li>' for l, h in items)
     return f"""<!DOCTYPE html>
@@ -177,13 +176,13 @@ def layout(*, path, title, description, body, extra_head="", noindex=False):
     <div class="fgrid">
       <div>
         <img src="/assets/img/logo-horizontal-dark.png" alt="{e(S["company"])}" width="1200" height="299" loading="lazy">
-        <address>{e(S["legal_name"])}<br>{e(a["street"])}<br>{e(a["city"])}, {e(a["state"])} {e(a["zip"])}{phone}{hrs}{lic}<br>{e(S["service_area"])}</address>
+        <address>{e(S["legal_name"])}<br>{e(a["street"])}<br>{e(a["city"])}, {e(a["state"])} {e(a["zip"])}{phone}{lic}<br>{e(S["service_area"])}</address>
       </div>
       <div><h2>Capabilities</h2><ul>{flist([(x["label"], f"capabilities/{x['slug']}/") for x in SERVICES])}</ul></div>
       <div><h2>Markets and areas</h2><ul>{flist([(x["label"], f"markets/{x['slug']}/") for x in MARKETS] + [("Service areas", "service-areas/")] + [(x["place"], f"service-areas/{x['slug']}/") for x in AREAS])}</ul></div>
       <div><h2>Company</h2><ul>{flist([("Projects", "projects/"), ("Safety and quality", "safety/"), ("About", "about/"), ("Insights", "insights/"), ("FAQ", "faq/"), ("Subcontractors and vendors", "subcontractors/"), ("Careers", "careers/"), ("Contact", "contact/"), ("Privacy notice", "privacy/")])}</ul></div>
     </div>
-    <div class="legal"><span>© {YEAR} {e(S["legal_name"])} All rights reserved. Formerly {e(S["former_name"])}.</span><span>{e(S["tagline"])}</span></div>
+    <div class="legal"><span>© {YEAR} {e(S["legal_name"])} All rights reserved.</span><span>{e(S["tagline"])}</span></div>
   </div>
 </footer>
 <script src="/assets/config.js"></script>
@@ -719,7 +718,7 @@ urls = [] if OFFLINE else [p for p in PAGES if p != "404.html"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{url(u)}</loc><lastmod>{LASTMOD.get(u, TODAY)}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 a = S["address"]
-llms = (f"# {S['company']}\n\n> {load('home')['description']}\n\n{S['legal_name']}, formerly {S['former_name']}. {a['street']}, {a['city']}, {a['state_code']} {a['zip']}. {S['service_area']}.\n\n"
+llms = (f"# {S['company']}\n\n> {load('home')['description']}\n\n{S['legal_name']}. {a['street']}, {a['city']}, {a['state_code']} {a['zip']}. {S['service_area']}.\n\n"
         "## Capabilities\n" + "".join(f"- [{x['label']}]({url('capabilities/' + x['slug'] + '/')}): {x['card']}\n" for x in SERVICES) +
         "\n## Markets\n" + "".join(f"- [{x['label']}]({url('markets/' + x['slug'] + '/')}): {x['card']}\n" for x in MARKETS) +
         "\n## Service areas\n" + "".join(f"- [{x['place']}]({url('service-areas/' + x['slug'] + '/')}): {x['lead']}\n" for x in AREAS) +
